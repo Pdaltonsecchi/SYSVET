@@ -1,9 +1,9 @@
 # Lenguaje visual de SYSVET
 
 Fuente de verdad del diseño del sistema interno (`public/styles.css`). La página pública de turnos (`public/turnos.css`)
-comparte la idea (calma, tarjetas blancas, controles grandes) pero tiene su propia paleta: **bordó `#9F192F`**,
-autorizada por el dueño el 5/12/2026 en reemplazo del verde azulado y crema anteriores. Ver la sección
-"Página pública de turnos" al final de este archivo.
+comparte la idea (calma, tarjetas blancas, controles grandes) pero tiene su propia paleta: **azul glaciar `#1D5FA8`**,
+autorizada por el dueño el 5/12/2026 en reemplazo de las anteriores (bordó, y antes verde azulado y crema). Ver la
+sección "Página pública de turnos" al final de este archivo.
 Si cambiás un valor acá, cambialo también en las variables de `:root`.
 
 **Idea:** una herramienta de trabajo calma y prolija, con aire "iOS": fondo gris muy claro, tarjetas blancas de
@@ -77,21 +77,30 @@ bloques 1–1,5 rem; dentro de una tarjeta 1,1–1,25 rem.
 
 ## Página pública de turnos (`public/turnos.css`)
 
-Paleta bordó **autorizada por el dueño el 5/12/2026**, en reemplazo de la anterior (verde azulado `#1f7a6d` y crema).
-Es a propósito distinta de la del sistema interno (verde salvia): no volver a la anterior ni igualarlas sin consultarle.
+Paleta **"Azul glaciar"**, **autorizada por el dueño el 5/12/2026**, en reemplazo de la bordó (que a su vez había
+reemplazado al verde azulado `#1f7a6d` y crema). Es a propósito distinta de la del sistema interno (verde salvia; allí el
+azul solo marca estados chicos, como "info" y los turnos de tipo consulta): no volver a una paleta anterior ni igualarlas
+sin consultarle.
 
-**Idea:** interfaz de turnos cálida y utilitaria. Un único color de marca oscuro usado con disciplina sobre blancos y
-grises con su mismo matiz; tarjetas blancas de 12 px, bordes finos, sombras neutras muy suaves; mucho aire y nada de
+**Idea:** interfaz de turnos serena y utilitaria: azul profundo que transmite confianza y limpieza clínica, sobre fondos
+claros con matiz azulado (210° a 215°) que descansan la vista y contrastes altos para leerse a pleno sol. Un único color
+de marca oscuro usado con disciplina sobre blancos y grises con su mismo matiz; tarjetas blancas de 12 px, bordes finos, sombras neutras muy suaves; mucho aire y nada de
 decoración salvo el patrón de patitas de la portada y los iconos de línea.
 
 | Grupo | Variable | Valor | Uso |
 |---|---|---|---|
-| Marca | `--brand` / `--brand-hover` / `--brand-dark` | `#9F192F` / `#A93044` / `#841527` | Acción principal, lo elegido, barra de pasos, enlaces, iconos de títulos (blanco encima: 7,9:1) |
-| | `--brand-soft` / `--brand-soft-2` | `#FAF4F5` / `#F7DEE2` | Fondo de lo elegido / "hoy" y hover del calendario |
-| Fondos | `--bg` / `--bg-hero` / `--surface` / `--surface-muted` | `#FAFAFA` / `#FDFCFB` / `#FFFFFF` / `#F1EEEF` | Página / portada / tarjetas / chips, horas y días con lugar |
-| Texto | `--ink` / `--muted` / `--muted-strong` | `#25181B` / `#7F6C6F` / `#6B585B` | `--muted` no va sobre `--surface-muted` (4,3:1): ahí se usa `--muted-strong` (5,7:1) |
-| Líneas | `--line` / `--line-strong` | `#E4DDDE` / `#8C7B7E` | Separadores / bordes de campos (≥3:1) |
-| Estados | ámbar `--amber-*`, verde `--green-*`, rojo `--red` `#DC2626` + `--red-ink` | ver `:root` | Ámbar solo "Pendiente"; verde solo "Confirmado" y confirmaciones; rojo solo cancelar y errores |
+| Marca | `--brand` / `--brand-hover` / `--brand-dark` | `#1D5FA8` / `#174E8C` / `#123F73` | Acción principal, lo elegido, barra de pasos, enlaces, iconos de títulos (blanco encima: 6,4:1) |
+| | `--brand-soft` / `--brand-soft-2` | `#EEF5FC` / `#D9E8F7` | Fondo de lo elegido / "hoy" y hover del calendario |
+| | `--brand-tint-10` / `-20` / `-30` | `rgba(29,95,168,…)` al 10, 20 y 30 % | Hover de horas / bordes suaves / borde en hover |
+| | `--focus` | `#123F73` | Anillo de foco de 2 px con halo blanco (10,6:1 sobre blanco) |
+| Fondos | `--bg` / `--bg-hero` / `--surface` / `--surface-muted` | `#F7F9FB` / `#F3F8FC` / `#FFFFFF` / `#EDF1F5` | Página / portada / tarjetas / chips, horas y días con lugar |
+| | `--bg-deep` / `--surface-secondary` / `--surface-secondary-ink` | `#EDF1F5` / `#E6EDF4` / `#1F3347` | Fondos hundidos / botón secundario y su texto (11:1) |
+| | `--pattern` | `#D6E5F3` | Huellas del patrón de la portada (escrito también en `public/img/patitas.svg`) |
+| Texto | `--ink` / `--muted` / `--muted-strong` | `#17212B` / `#5B6B7A` / `#4B5B6A` | `--muted`: 5,2:1 sobre `--bg`, 4,8:1 sobre `--surface-muted`; ahí se prefiere `--muted-strong` (6,2:1) |
+| Líneas | `--line` / `--line-strong` | `#DDE4EB` / `#7C8B99` | Separadores / bordes de campos (3,5:1 sobre blanco) |
+| Ámbar | `--amber-bg` / `--amber-soft` / `--amber-line` / `--amber-ink` | `#FFF7E0` / `#FDEBB8` / `#B7791F` / `#6B4510` | Solo "Pendiente" (borde 3,6:1; texto 7,9:1) |
+| Verde | `--green-bg` / `--green-soft` / `--green-line` / `--green-ink` | `#F0FAF4` / `#D5F0DF` / `#2E8B57` / `#1B5E3A` | Solo "Confirmado" y confirmaciones (borde 4,2:1; texto 6,4:1 o más) |
+| Rojo | `--red` / `--red-hover` / `--red-bg` / `--red-ink` | `#C93B3B` / `#A83232` / `#FDF0F0` / `#8A2323` | Solo cancelar y errores, siempre con texto e icono (5,0:1 sobre blanco) |
 | Forma | `--r-card` 12, `--r-hero` 16, `--r-btn` 10, `--r-field`/`--r-pill` 9999 | px | Píldoras en la portada, la barra de abajo y los campos; 10 px en los botones del flujo |
 
 - **Letra:** Inter (400–700) para el texto y DM Sans (600–700) para títulos, en `public/fonts/` con su licencia OFL.
