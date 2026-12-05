@@ -519,9 +519,14 @@ Agregado en la rama `turnos-web`. Guía para el dueño: `INSTRUCTIVO-TURNOS-WEB.
   globitos del navegador. La cancelación se confirma dentro de la tarjeta, no con `confirm()`.
 - **Datos de la clínica:** nada inventado. Sin teléfono no hay ningún botón de llamar; sin dirección, teléfono ni mapa
   no aparece "Dónde estamos".
-- **Diseño:** paleta propia de la página por decisión del dueño (verde azulado `#1f7a6d` solo para acciones, fondo
-  crema, ámbar solo en "Pendiente", rojo solo al cancelar), distinta de la del sistema interno (`DISENO.md`). Letra del
-  sistema, 17 px de base, nada por debajo de 14 px. El gesto propio es el talón del turno (`.ticket`). Sin modo oscuro.
+- **Diseño:** paleta propia de la página, distinta de la del sistema interno (`DISENO.md`). **Desde el 5/12/2026 es
+  bordó (`#9F192F`), por autorización expresa del dueño: reemplaza al verde azulado `#1f7a6d` y al fondo crema anteriores.
+  No volver al verde azulado.** Bordó solo para acciones principales, lo elegido, la barra de pasos, enlaces e iconos de
+  títulos (relleno bordó: una acción por pantalla); ámbar solo en "Pendiente"; verde solo en "Confirmado"; rojo
+  `#DC2626` solo para cancelar y errores, siempre con texto e icono. Inter (texto) y DM Sans (títulos) servidas desde
+  `public/fonts/` (OFL), 16 px de base, nada por debajo de 14 px. Portada crema con patrón de patitas
+  (`public/img/patitas.svg`) y tarjeta blanca. Iconos de Lucide (ISC) como máscaras CSS dentro de `turnos.css`. El gesto
+  propio sigue siendo el talón del turno (`.ticket`). Sin modo oscuro. Detalle en `DISENO.md`, "Página pública de turnos".
 - **"Otra especie":** no se agregó porque el servidor solo acepta Perro y Gato (`webPetInput`).
 
 ## 15. Etapa 3: origen web, clientes inactivos, reseñas y aviso de pendiente
@@ -608,7 +613,7 @@ Guía para el dueño: `INSTRUCTIVO-TURNOS-WEB.md`. Pruebas: `tests/turnos-ronda2
   que haya un rechazo para ver). Alta con teléfono ya registrado: `state.pendingPet` guarda la mascota escrita y
   `offerPendingPet` ofrece agregarla al entrar (si ya hay una con ese nombre, la elige). Tipos en una columna en celular
   ("Consulta · 20 min" en una línea), resumen con etiquetas arriba, teléfono sin cortes (`.nowrap`), "Confirmado" con
-  tilde y talón con contorno (`.ticket.confirmed`), pendiente con talón crema (`.ticket.pending`).
+  tilde y talón con contorno (`.ticket.confirmed`), pendiente con talón ámbar (`.ticket.pending`).
 - **Sin tocar:** `server/weekly.js` (el informe semanal sale idéntico; probado sobre una base creada con `main`).
 - **Pendiente / decisiones del dueño:** el color de los errores de los formularios (sigue rojo); "Otra especie" no se
   agregó (el servidor solo acepta Perro y Gato).
