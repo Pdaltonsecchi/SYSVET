@@ -520,11 +520,12 @@ Agregado en la rama `turnos-web`. Guía para el dueño: `INSTRUCTIVO-TURNOS-WEB.
 - **Datos de la clínica:** nada inventado. Sin teléfono no hay ningún botón de llamar; sin dirección, teléfono ni mapa
   no aparece "Dónde estamos".
 - **Diseño:** paleta propia de la página, distinta de la del sistema interno (`DISENO.md`). **Desde el 5/12/2026 es
-  bordó (`#9F192F`), por autorización expresa del dueño: reemplaza al verde azulado `#1f7a6d` y al fondo crema anteriores.
-  No volver al verde azulado.** Bordó solo para acciones principales, lo elegido, la barra de pasos, enlaces e iconos de
-  títulos (relleno bordó: una acción por pantalla); ámbar solo en "Pendiente"; verde solo en "Confirmado"; rojo
-  `#DC2626` solo para cancelar y errores, siempre con texto e icono. Inter (texto) y DM Sans (títulos) servidas desde
-  `public/fonts/` (OFL), 16 px de base, nada por debajo de 14 px. Portada crema con patrón de patitas
+  "Azul glaciar" (marca `#1D5FA8`), por autorización expresa del dueño: reemplaza a la bordó, que a su vez había
+  reemplazado al verde azulado `#1f7a6d` y crema. No volver a una paleta anterior.** Neutros con matiz azul (210° a 215°).
+  Azul solo para acciones principales, lo elegido, la barra de pasos, enlaces e iconos de títulos (relleno azul: una
+  acción por pantalla); ámbar (`#B7791F`) solo en "Pendiente"; verde (`#2E8B57`) solo en "Confirmado"; rojo `#C93B3B`
+  solo para cancelar y errores, siempre con texto e icono. Inter (texto) y DM Sans (títulos) servidas desde
+  `public/fonts/` (OFL), 16 px de base, nada por debajo de 14 px. Portada azul muy claro con patrón de patitas
   (`public/img/patitas.svg`) y tarjeta blanca. Iconos de Lucide (ISC) como máscaras CSS dentro de `turnos.css`. El gesto
   propio sigue siendo el talón del turno (`.ticket`). Sin modo oscuro. Detalle en `DISENO.md`, "Página pública de turnos".
 - **"Otra especie":** no se agregó porque el servidor solo acepta Perro y Gato (`webPetInput`).
