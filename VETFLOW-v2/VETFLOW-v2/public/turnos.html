@@ -312,6 +312,21 @@
     <p id="footer-phone" hidden>Tel: <a id="footer-phone-link" href="#"></a></p>
   </footer>
 
+  <!-- Al terminar de pedir un turno: agradecimiento y, si la veterinaria cargó su enlace de Google, invitación a dejar
+       una reseña. Ventana modal nativa (<dialog>): el foco queda adentro y Escape la cierra. -->
+  <dialog id="thanks" class="thanks" aria-labelledby="thanks-title" aria-describedby="thanks-text thanks-review-text">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><g fill="currentColor"><ellipse cx="6.2" cy="10.4" rx="2" ry="2.6"/><ellipse cx="9.6" cy="5.8" rx="2" ry="2.7"/><ellipse cx="14.4" cy="5.8" rx="2" ry="2.7"/><ellipse cx="17.8" cy="10.4" rx="2" ry="2.6"/><path d="M12 11.4c-2.6 0-5.4 3.6-5.4 6 0 1.6 1.2 2.4 2.6 2.4 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.4 0 2.6-.8 2.6-2.4 0-2.4-2.8-6-5.4-6z"/></g></svg>
+    </span>
+    <h2 id="thanks-title">¡Muchas gracias por agendar un turno!</h2>
+    <p id="thanks-text">La veterinaria lo va a confirmar a la brevedad.</p>
+    <p id="thanks-review-text" hidden>Mientras tanto, ¿te gustaría dejar una reseña en Google Maps?</p>
+    <div class="thanks-actions">
+      <a id="thanks-review" class="btn primary wide" href="#" target="_blank" rel="noopener" hidden>Dejar reseña</a>
+      <button type="button" class="btn text" id="thanks-close">Cerrar</button>
+    </div>
+  </dialog>
+
   <!-- Celular: accesos fijos abajo mientras no se está en la sección de turnos -->
   <nav id="bar" class="bar" aria-label="Accesos rápidos" hidden>
     <a class="btn primary" href="#reserva" data-book>Sacar turno</a>

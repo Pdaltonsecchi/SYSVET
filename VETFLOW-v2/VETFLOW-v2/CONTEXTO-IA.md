@@ -592,7 +592,12 @@ Guía para el dueño: `INSTRUCTIVO-TURNOS-WEB.md`. Pruebas: `tests/turnos-ronda2
   (Argentina es UTC-3 todo el año), texto escapado y líneas cortadas a 75 bytes. Sin dirección cargada, sin lugar.
 - **Reseña.** `clientSummary` devuelve `hadVisit` (algún turno confirmado de sus mascotas que ya terminó). La pregunta
   está en "Tus turnos" (`#review-ask`), una sola vez por cliente en el dispositivo (`localStorage`
-  `turnos-resena-<id de cliente>`). Ya no se pregunta al terminar de pedir.
+  `turnos-resena-<id de cliente>`). **Cambiado el 6/12/2026 por pedido del dueño:** al terminar de pedir se abre la
+  ventana `#thanks` (un `<dialog>` con `showModal()`): "¡Muchas gracias por agendar un turno!", "La veterinaria lo va a
+  confirmar a la brevedad." y, si hay enlace, "¿te gustaría dejar una reseña en Google Maps?" con "Dejar reseña"
+  (`reviewUrl`, o `mapsUrl` si no hay) y "Ahora no". Tocar "Dejar reseña" guarda `si` en la misma clave, así no se
+  vuelve a pedir (ni ahí ni en "Tus turnos"); "Ahora no", Escape o tocar afuera no guardan nada. Al cerrarla, el foco
+  vuelve al aviso `#done`. Sin enlaces, solo agradece.
 - **Cancelaciones.** `pendingWeb()` (y por lo tanto `pending-summary` y `bootstrap.pendingWeb`) suma `cancelled` y
   `cancelledFirst`: turnos web cancelados con fecha hoy o mañana. Aviso gris en "Para revisar" (`goto-cancelados`).
   `GET /api/appointments?cancelled=1` (solo lo usa `loadAppointments` del calendario) suma los cancelados web de hoy en

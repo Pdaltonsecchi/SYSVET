@@ -1334,9 +1334,11 @@
       show('summary', false);
       show('cal-view', true);
       goTo($('done'), { block: 'center' });
+      showThanks();
       return refresh().catch(function () { /* el pedido ya quedó hecho; la lista se actualiza al volver a entrar */ }).then(function () {
-        // "Tus turnos" acaba de crecer con el turno nuevo y empuja el aviso: se vuelve a centrar.
-        if (!$('done').hidden) goTo($('done'), { block: 'center' });
+        // "Tus turnos" acaba de crecer con el turno nuevo y empuja el aviso: se vuelve a centrar (si la ventana de
+        // agradecimiento sigue abierta, se centra al cerrarla).
+        if (!$('done').hidden && !$('thanks').open) goTo($('done'), { block: 'center' });
       });
     }, function (err) {
       if (expired(err)) return;
@@ -1383,6 +1385,42 @@
   $('review-no').addEventListener('click', function () {
     closeReview('no');
     goTo($('mine-title'), { block: 'center' });
+  });
+
+  /* ---------- al terminar de pedir: ventana de agradecimiento con invitación a dejar una reseña ----------
+     Pedido del dueño (6/12/2026). "Dejar reseña" lleva al enlace de reseña que la veterinaria cargó en Configuración; si
+     no cargó ese, a su ficha de Google Maps. Sin ninguno de los dos, la ventana solo agradece. A quien ya tocó "Dejar
+     reseña" en este dispositivo (acá o en "Tus turnos") no se le vuelve a pedir. */
+  function reviewedHere() {
+    try { return localStorage.getItem(reviewKey()) === 'si'; } catch (e) { return false; }
+  }
+  function showThanks() {
+    var dlg = $('thanks');
+    if (typeof dlg.showModal !== 'function') return; // navegador muy viejo: queda el aviso de "pendiente"
+    var info = state.info || {};
+    var url = info.reviewUrl || info.mapsUrl || '';
+    var ask = !!url && !reviewedHere();
+    show('thanks-review-text', ask);
+    show('thanks-review', ask);
+    if (ask) $('thanks-review').href = url;
+    setText('thanks-close', ask ? 'Ahora no' : 'Cerrar');
+    if (!dlg.open) dlg.showModal();
+  }
+  // "Dejar reseña" abre Google en otra pestaña (es un enlace); se guarda que ya la dejó y se cierra la ventana.
+  $('thanks-review').addEventListener('click', function () {
+    closeReview('si');
+    setTimeout(function () { $('thanks').close(); }, 0);
+  });
+  $('thanks-close').addEventListener('click', function () { $('thanks').close(); });
+  // Tocar fuera de la tarjeta también la cierra.
+  $('thanks').addEventListener('click', function (e) {
+    if (e.target !== this) return;
+    var r = this.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.close();
+  });
+  // Al cerrarla (botón, Escape o afuera), el foco vuelve al aviso del turno pedido.
+  $('thanks').addEventListener('close', function () {
+    if (!$('done').hidden) goTo($('done'), { block: 'center' });
   });
 
   $('done-again').addEventListener('click', function () {

@@ -24,9 +24,9 @@ En el sistema, andá a **Configuración → General**.
 | Nombre del profesional | "Página pública" | "A cargo de…" |
 | Teléfono de la veterinaria | "Página pública" | El botón "Llamar", y el número que ve quien no puede entrar. Sin teléfono, ningún mensaje le dice "llamá". |
 | Dirección | "Página pública" | "Dónde estamos", y el lugar del turno cuando el cliente lo agrega a su calendario |
-| Enlace de Google Maps | "Página pública" | El botón "Ver en Google Maps" |
+| Enlace de Google Maps | "Página pública" | El botón "Ver en Google Maps", y "Dejar reseña" en la ventana de agradecimiento si no cargaste el enlace para dejar una reseña |
 | Reseñas | "Página pública" | "Lo que dicen nuestros clientes" |
-| Enlace para dejar una reseña | "Página pública" | La pregunta por la reseña en "Tus turnos", después de que vino a un turno |
+| Enlace para dejar una reseña | "Página pública" | El botón "Dejar reseña" de la ventana que aparece al pedir un turno, y la pregunta en "Tus turnos" después de que vino a un turno |
 
 Tocá **Guardar cambios** al terminar.
 
@@ -66,9 +66,12 @@ Es **distinto** del de Google Maps: el de Maps abre la ficha de tu veterinaria; 
 2. En el panel de tu Perfil de Empresa, tocá **"Pedir reseñas"** (en algunos casos dice "Conseguir más reseñas").
 3. Copiá el enlace que te da y pegalo en "Enlace para dejar una reseña". Tiene que empezar con `https://`.
 
-**Cuándo pregunta:** en "Tus turnos", a quien ya vino a un turno confirmado (la fecha ya pasó). Se pregunta **una sola vez** por cliente en ese celular o computadora: si toca "Dejar reseña" o "Ahora no", no se le vuelve a preguntar. Antes se preguntaba al terminar de pedir un turno; se cambió para preguntarle a quien ya conoce la atención.
+**Cuándo pregunta:**
 
-Si lo dejás vacío, la página no pregunta nada.
+- **Al pedir un turno.** Aparece una ventana: "¡Muchas gracias por agendar un turno! La veterinaria lo va a confirmar a la brevedad. Mientras tanto, ¿te gustaría dejar una reseña en Google Maps?", con el botón **"Dejar reseña"** y "Ahora no". El botón abre este enlace; si no lo cargaste, abre el de Google Maps. A quien ya tocó "Dejar reseña" en ese celular o computadora, la ventana solo le agradece.
+- **En "Tus turnos"**, a quien ya vino a un turno confirmado (la fecha ya pasó). Se pregunta **una sola vez** por cliente en ese celular o computadora: si toca "Dejar reseña" o "Ahora no", no se le vuelve a preguntar.
+
+Si no cargaste ninguno de los dos enlaces, la ventana solo agradece y "Tus turnos" no pregunta nada.
 
 Dos reglas de Google que conviene respetar (si no, Google puede borrar reseñas):
 - **Se le pregunta a todos por igual.** La página no elige a quién preguntarle según si quedó contento o no.
