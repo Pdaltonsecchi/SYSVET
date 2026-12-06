@@ -436,6 +436,30 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 #review-ask-text::before { margin-top: 4px; color: var(--brand); }
 .review-ask .row { margin-top: 12px; }
 
+/* ---------- ventana de agradecimiento al pedir un turno ----------
+   Tarjeta blanca centrada sobre un velo de tinta. Arriba, la misma huella de la portada. */
+.thanks {
+  width: min(calc(100% - 32px), 440px);
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 32px 24px 24px;
+  border: 0;
+  border-radius: var(--r-hero);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.thanks::backdrop { background: rgba(23, 33, 43, 0.5); } /* --ink al 50 % */
+.thanks .mark { margin: 0 auto 16px; }
+.thanks h2, .thanks p { text-wrap: balance; }
+.thanks h2 { margin: 0 0 8px; font-size: var(--fs-2xl); line-height: var(--lh-2xl); font-weight: 700; letter-spacing: var(--tracking-tight); }
+#thanks-text { font-size: var(--fs-lg); line-height: var(--lh-lg); color: var(--ink); }
+#thanks-review-text { margin-top: 16px; color: var(--muted); }
+.thanks-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 24px; }
+@media (min-width: 560px) { .thanks { padding: 40px 40px 32px; } }
+
 /* ---------- para qué es: tarjetas de opción ----------
    La tarjeta es la etiqueta del botón de opción, que sigue visible a la derecha (así lo elegido no se marca solo con
    color). A la izquierda, un círculo con el icono del tipo de turno. */
@@ -752,11 +776,14 @@ html { scroll-behavior: smooth; }
 .in { animation: slide-in var(--dur-base) var(--ease); }
 .in-back { animation: slide-back var(--dur-base) var(--ease); }
 .summary.in, .confirm.in, .done.in { animation-name: rise; }
+.thanks[open] { animation: rise var(--dur-slow) var(--ease); }
+.thanks[open]::backdrop { animation: fade-in var(--dur-slow) var(--ease); }
 .minutes.in { animation: minutes-in var(--dur-fast) var(--ease); }
 @keyframes slide-in { from { opacity: 0; transform: translateX(20px); } }
 @keyframes slide-back { from { opacity: 0; transform: translateX(-20px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes minutes-in { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes fade-in { from { opacity: 0; } }
 /* Movimiento reducido: sin desplazamientos ni escalas; solo cambios de color u opacidad cortos. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
